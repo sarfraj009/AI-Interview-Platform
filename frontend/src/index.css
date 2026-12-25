@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0A051B;
+    color: #F8FAFC;
+    background-image: 
+      radial-gradient(circle at 10% 15%, rgba(139, 92, 246, 0.45) 0%, transparent 40%),
+      radial-gradient(circle at 90% 10%, rgba(99, 102, 241, 0.40) 0%, transparent 45%),
+      radial-gradient(circle at 50% 60%, rgba(124, 58, 237, 0.35) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(192, 132, 252, 0.25) 0%, transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(79, 70, 229, 0.35) 0%, transparent 45%),
+      linear-gradient(135deg, #070312 0%, #0F0624 30%, #1A0A3D 65%, #0B041C 100%);
+    background-attachment: fixed;
+    background-size: cover;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body.dark {
+    background-color: #06020E;
+    color: #F8FAFC;
+    background-image: 
+      radial-gradient(circle at 10% 15%, rgba(139, 92, 246, 0.50) 0%, transparent 40%),
+      radial-gradient(circle at 90% 10%, rgba(99, 102, 241, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 50% 60%, rgba(124, 58, 237, 0.40) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(192, 132, 252, 0.30) 0%, transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(79, 70, 229, 0.40) 0%, transparent 45%),
+      linear-gradient(135deg, #05010B 0%, #0B031B 30%, #140630 65%, #070213 100%);
+  }
+}
+
+/* Light / Dark Mode transition speed rules */
+.theme-transition {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Vibrant Purple / Indigo Gradient Background Utility */
+.vibrant-gradient-bg {
+  background-color: #0A051B;
+  background-image: 
+    radial-gradient(circle at 10% 15%, rgba(139, 92, 246, 0.45) 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(99, 102, 241, 0.40) 0%, transparent 45%),
+    radial-gradient(circle at 50% 60%, rgba(124, 58, 237, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(192, 132, 252, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(79, 70, 229, 0.35) 0%, transparent 45%),
+    linear-gradient(135deg, #070312 0%, #0F0624 30%, #1A0A3D 65%, #0B041C 100%);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Custom Glassmorphism card styles with vibrant purple/indigo tint */
+.glass-panel {
+  background: rgba(22, 13, 44, 0.70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 10px 30px -5px rgba(8, 4, 18, 0.6), 0 0 20px -5px rgba(124, 58, 237, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-panel {
+  background: rgba(18, 10, 36, 0.80);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 12px 35px -5px rgba(5, 2, 12, 0.8), 0 0 25px -5px rgba(124, 58, 237, 0.25);
+}
+
+/* Glass panel hover transitions */
+.glass-panel-hover:hover {
+  background: rgba(30, 18, 60, 0.85);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 20px 40px -8px rgba(124, 58, 237, 0.3);
+  transform: translateY(-2px);
+}
+
+.dark .glass-panel-hover:hover {
+  background: rgba(26, 14, 52, 0.9);
+  border-color: rgba(167, 139, 250, 0.6);
+  box-shadow: 0 20px 45px -8px rgba(124, 58, 237, 0.4);
+}
+
+/* Concentric Ripple animations for AI avatar */
+@keyframes avatar-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.avatar-ring {
+  position: absolute;
+  border: 2px solid #2563EB;
+  border-radius: 50%;
+  animation: avatar-ripple 2s cubic-bezier(0.25, 0, 0, 1) infinite;
+  pointer-events: none;
+}
+
+.dark .avatar-ring {
+  border-color: #6366f1;
+}
+
+.avatar-ring:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.avatar-ring:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+/* Audio Equalizer Sound Wave Animation */
+@keyframes eq-wave {
+  0%, 100% {
+    transform: scaleY(0.2);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eq-wave 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-eq-bar,
+  .avatar-ring {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Custom sleek scrollbar for transcript & textareas */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* AI Interview Quest Gamified Design Utilities */
+.quest-panel {
+  background: rgba(17, 29, 56, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  box-shadow: 0 10px 30px -10px rgba(8, 13, 32, 0.8), 0 0 20px -5px rgba(139, 92, 246, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quest-panel:hover {
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 15px 35px -10px rgba(8, 13, 32, 0.9), 0 0 30px -5px rgba(139, 92, 246, 0.25);
+}
+
+.quest-glow-active {
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.6), 0 0 45px rgba(56, 189, 248, 0.25);
+}
+
+.quest-glow-completed {
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.4);
+}
+
+@keyframes quest-flow {
+  0% {
+    stroke-dashoffset: 40;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-quest-flow {
+  stroke-dasharray: 8 6;
+  animation: quest-flow 2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-quest-flow {
+    animation: none;
+  }
+}
+

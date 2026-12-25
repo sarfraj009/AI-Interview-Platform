@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-interview-backend
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/ai-interview}
+
+app:
+  jwt:
+    # 256-bit Hex Key for HS256 signing algorithm
+    secret: ${APP_JWT_SECRET:9a6e1c2e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c}
+    # Expiration: 24 Hours in Milliseconds (86,400,000 ms)
+    expirationMs: ${APP_JWT_EXPIRATION_MS:86400000}
+  gemini:
+    # Configured through GEMINI_API_KEY environment variable (leave blank for instant mock fallback)
+    key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-1.5-flash}
+
+logging:
+  level:
+    root: INFO
+    com.aiinterview: DEBUG
