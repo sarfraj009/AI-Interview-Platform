@@ -25,7 +25,7 @@ export default function LearningRoadmapView() {
   const fetchLatestRoadmap = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:8080/api/roadmaps/latest');
+      const res = await axios.get('/api/roadmaps/latest');
       if (res.data) {
         setRoadmap(res.data);
       }
@@ -40,7 +40,7 @@ export default function LearningRoadmapView() {
     if (!roadmap || updatingTaskId) return;
     setUpdatingTaskId(taskId);
     try {
-      const res = await axios.patch(`http://localhost:8080/api/roadmaps/${roadmap.id}/tasks/${taskId}`);
+      const res = await axios.patch(`/api/roadmaps/${roadmap.id}/tasks/${taskId}`);
       setRoadmap(res.data);
     } catch (err) {
       console.error("Failed to toggle task:", err);
@@ -55,7 +55,7 @@ export default function LearningRoadmapView() {
     setGenerating(true);
     setError('');
     try {
-      const res = await axios.post('http://localhost:8080/api/roadmaps', {
+      const res = await axios.post('/api/roadmaps', {
         targetRole,
         targetDate,
         availableHoursPerWeek: hoursPerWeek

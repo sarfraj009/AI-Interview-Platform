@@ -47,8 +47,8 @@ export default function DashboardHome({
     setLoading(true);
     try {
       const [analyticsRes, historyRes] = await Promise.all([
-        axios.get('http://localhost:8080/api/analytics/dashboard'),
-        axios.get('http://localhost:8080/api/interviews/history')
+        axios.get('/api/analytics/dashboard'),
+        axios.get('/api/interviews/history')
       ]);
       setAnalytics(analyticsRes.data);
       setHistory(historyRes.data);
@@ -62,7 +62,7 @@ export default function DashboardHome({
   const handleExportCSV = async () => {
     setExporting(true);
     try {
-      const response = await axios.get('http://localhost:8080/api/analytics/export', {
+      const response = await axios.get('/api/analytics/export', {
         responseType: 'blob'
       });
       const url = window.URL.createObjectURL(new Blob([response.data]));

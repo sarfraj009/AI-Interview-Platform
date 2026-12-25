@@ -363,7 +363,7 @@ function MainApp() {
     }
 
     try {
-      const response = await axios.post('http://localhost:8080/api/interviews/start', {
+      const response = await axios.post('/api/interviews/start', {
         jobTitle,
         techStack,
         experienceYears,
@@ -391,7 +391,7 @@ function MainApp() {
     setLoadingInterview(true);
     setError('');
     try {
-      const response = await axios.post('http://localhost:8080/api/interviews/submit-answer', {
+      const response = await axios.post('/api/interviews/submit-answer', {
         sessionId: activeQuestion.sessionId,
         answerText
       });
@@ -414,7 +414,7 @@ function MainApp() {
     setActiveNav('report');
     try {
       await new Promise(resolve => setTimeout(resolve, 300));
-      const res = await axios.get(`http://localhost:8080/api/interviews/${sessionId}/report`);
+      const res = await axios.get(`/api/interviews/${sessionId}/report`);
       setReportData(res.data);
     } catch (err) {
       console.error("Report retrieval failed:", err);

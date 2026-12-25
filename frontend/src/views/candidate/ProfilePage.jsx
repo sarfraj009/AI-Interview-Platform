@@ -26,7 +26,7 @@ export default function ProfilePage({ user, onBack, onUpdateUserSession }) {
 
   const fetchProfileData = async () => {
     try {
-      const res = await axios.get('http://localhost:8080/api/user/profile');
+      const res = await axios.get('/api/user/profile');
       setProfile(res.data);
     } catch (err) {
       console.error("Failed to load user profile:", err);
@@ -40,7 +40,7 @@ export default function ProfilePage({ user, onBack, onUpdateUserSession }) {
     setError('');
     setSuccess('');
     try {
-      const res = await axios.put('http://localhost:8080/api/user/profile', {
+      const res = await axios.put('/api/user/profile', {
         name: profile.name,
         phoneNumber: profile.phoneNumber,
         profileImageUrl: profile.profileImageUrl
@@ -68,7 +68,7 @@ export default function ProfilePage({ user, onBack, onUpdateUserSession }) {
     formData.append('file', file);
 
     try {
-      const res = await axios.post('http://localhost:8080/api/user/resume', formData, {
+      const res = await axios.post('/api/user/resume', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setProfile(prev => ({
@@ -89,7 +89,7 @@ export default function ProfilePage({ user, onBack, onUpdateUserSession }) {
     setError('');
     setSuccess('');
     try {
-      await axios.delete('http://localhost:8080/api/user/resume');
+      await axios.delete('/api/user/resume');
       setProfile(prev => ({
         ...prev,
         resumeUrl: null,

@@ -32,7 +32,7 @@ export default function QuestionBankView({ user }) {
   const fetchQuestions = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:8080/api/questions', {
+      const res = await axios.get('/api/questions', {
         params: {
           category: selectedCategory,
           difficulty: selectedDifficulty,
@@ -56,7 +56,7 @@ export default function QuestionBankView({ user }) {
   const handleToggleBookmark = async (id, e) => {
     e.stopPropagation();
     try {
-      const res = await axios.post(`http://localhost:8080/api/questions/${id}/bookmark`);
+      const res = await axios.post(`/api/questions/${id}/bookmark`);
       setQuestions(prev => prev.map(q => q.id === id ? res.data : q));
     } catch (err) {
       console.error("Bookmark error:", err);
@@ -65,7 +65,7 @@ export default function QuestionBankView({ user }) {
 
   const handleRandomPractice = async () => {
     try {
-      const res = await axios.get('http://localhost:8080/api/questions/random', {
+      const res = await axios.get('/api/questions/random', {
         params: {
           category: selectedCategory,
           difficulty: selectedDifficulty

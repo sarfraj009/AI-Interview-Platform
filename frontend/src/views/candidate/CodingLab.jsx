@@ -28,7 +28,7 @@ export default function CodingLab({ darkMode }) {
   const fetchProblems = async () => {
     setLoadingProblems(true);
     try {
-      const res = await axios.get('http://localhost:8080/api/coding/problems', {
+      const res = await axios.get('/api/coding/problems', {
         params: {
           category: selectedCategory,
           difficulty: selectedDifficulty,
@@ -76,7 +76,7 @@ export default function CodingLab({ darkMode }) {
     setRunning(true);
     setSubmissionResult(null);
     try {
-      const res = await axios.post('http://localhost:8080/api/coding/submissions', {
+      const res = await axios.post('/api/coding/submissions', {
         problemId: selectedProblem.id,
         language: language,
         code: code

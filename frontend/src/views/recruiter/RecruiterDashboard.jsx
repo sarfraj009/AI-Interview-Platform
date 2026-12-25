@@ -60,9 +60,9 @@ export default function RecruiterDashboard() {
     setError('');
     try {
       const [sessionsRes, jobsRes, invRes] = await Promise.all([
-        axios.get('http://localhost:8080/api/interviews/all').catch(() => ({ data: [] })),
-        axios.get('http://localhost:8080/api/recruiter/jobs').catch(() => ({ data: [] })),
-        axios.get('http://localhost:8080/api/recruiter/invitations').catch(() => ({ data: [] }))
+        axios.get('/api/interviews/all').catch(() => ({ data: [] })),
+        axios.get('/api/recruiter/jobs').catch(() => ({ data: [] })),
+        axios.get('/api/recruiter/invitations').catch(() => ({ data: [] }))
       ]);
       setSessions(sessionsRes.data || []);
       setJobs(jobsRes.data || []);
@@ -84,7 +84,7 @@ export default function RecruiterDashboard() {
     setLoadingReport(true);
     setReportData(null);
     try {
-      const response = await axios.get(`http://localhost:8080/api/interviews/${sessionId}/report`);
+      const response = await axios.get(`/api/interviews/${sessionId}/report`);
       setReportData(response.data);
     } catch (err) {
       console.error("Modal report query failed:", err);
@@ -105,7 +105,7 @@ export default function RecruiterDashboard() {
     setSubmittingAction(true);
     try {
       const skillsArray = newJob.requiredSkills.split(',').map(s => s.trim()).filter(Boolean);
-      await axios.post('http://localhost:8080/api/recruiter/jobs', {
+      await axios.post('/api/recruiter/jobs', {
         ...newJob,
         requiredSkills: skillsArray
       });
@@ -122,7 +122,7 @@ export default function RecruiterDashboard() {
   const handleCloseJob = async (jobId) => {
     if (!window.confirm('Are you sure you want to close this job listing?')) return;
     try {
-      await axios.post(`http://localhost:8080/api/recruiter/jobs/${jobId}/close`);
+      await axios.post(`/api/recruiter/jobs/${jobId}/close`);
       fetchData();
     } catch (err) {
       alert('Failed to close job listing');
@@ -134,7 +134,7 @@ export default function RecruiterDashboard() {
     if (!inviteForm.candidateEmail) return;
     setSubmittingAction(true);
     try {
-      await axios.post('http://localhost:8080/api/recruiter/invite', inviteForm);
+      await axios.post('/api/recruiter/invite', inviteForm);
       setShowInviteModal(false);
       setInviteForm({
         candidateEmail: '',
@@ -158,7 +158,7 @@ export default function RecruiterDashboard() {
     if (!selectedInvitation) return;
     setSubmittingAction(true);
     try {
-      await axios.patch(`http://localhost:8080/api/recruiter/invitations/${selectedInvitation.id}/status`, {
+      await axios.patch(`/api/recruiter/invitations/${selectedInvitation.id}/status`, {
         status: newStatus,
         notes: statusNotes
       });
@@ -173,7 +173,7 @@ export default function RecruiterDashboard() {
 
   const handleExportCSV = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/api/analytics/export', { responseType: 'blob' });
+      const response = await axios.get('/api/analytics/export', { responseType: 'blob' });
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;

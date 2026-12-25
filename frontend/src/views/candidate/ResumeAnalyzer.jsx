@@ -24,7 +24,7 @@ export default function ResumeAnalyzer({ onBack }) {
   const fetchHistory = async () => {
     setLoadingHistory(true);
     try {
-      const res = await axios.get('http://localhost:8080/api/resumes');
+      const res = await axios.get('/api/resumes');
       setAnalysesHistory(res.data);
       if (res.data.length > 0 && !analysisResult) {
         setAnalysisResult(res.data[0]);
@@ -71,7 +71,7 @@ export default function ResumeAnalyzer({ onBack }) {
     formData.append('targetJobDescription', targetJobDescription);
 
     try {
-      const res = await axios.post('http://localhost:8080/api/resumes/analyze', formData, {
+      const res = await axios.post('/api/resumes/analyze', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setAnalysisResult(res.data);

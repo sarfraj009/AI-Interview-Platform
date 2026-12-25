@@ -25,9 +25,9 @@ export default function AdminDashboard() {
     setError('');
     try {
       const [statsRes, usersRes, logsRes] = await Promise.all([
-        axios.get('http://localhost:8080/api/admin/stats'),
-        axios.get('http://localhost:8080/api/admin/users'),
-        axios.get('http://localhost:8080/api/admin/audit-logs')
+        axios.get('/api/admin/stats'),
+        axios.get('/api/admin/users'),
+        axios.get('/api/admin/audit-logs')
       ]);
       setStats(statsRes.data);
       setUsers(usersRes.data);
@@ -43,7 +43,7 @@ export default function AdminDashboard() {
   const handleRoleChange = async (userId, newRole) => {
     setUpdatingUserId(userId);
     try {
-      const res = await axios.patch(`http://localhost:8080/api/admin/users/${userId}/role`, {
+      const res = await axios.patch(`/api/admin/users/${userId}/role`, {
         role: newRole
       });
       setUsers(prev => prev.map(u => u.id === userId ? res.data : u));
@@ -58,7 +58,7 @@ export default function AdminDashboard() {
   const handleDeleteUser = async (userId) => {
     if (!window.confirm("Are you sure you want to permanently delete this user?")) return;
     try {
-      await axios.delete(`http://localhost:8080/api/admin/users/${userId}`);
+      await axios.delete(`/api/admin/users/${userId}`);
       setUsers(prev => prev.filter(u => u.id !== userId));
     } catch (err) {
       console.error("Delete user error:", err);

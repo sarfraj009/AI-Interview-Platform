@@ -24,7 +24,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
     setLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:8080/api/auth/forgot-password', { email });
+      const res = await axios.post('/api/auth/forgot-password', { email });
       setLoading(false);
       if (res.data.resetToken) {
         setToken(res.data.resetToken);
@@ -58,7 +58,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
     setLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:8080/api/auth/reset-password', {
+      const res = await axios.post('/api/auth/reset-password', {
         token,
         newPassword
       });

@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }) => {
    */
   const login = async (email, password) => {
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/login', { email, password });
+      const response = await axios.post('/api/auth/login', { email, password });
       const { token, id, name, role } = response.data;
       
       setToken(token);
@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }) => {
    */
   const register = async (name, email, password, role) => {
     try {
-      const response = await axios.post('http://localhost:8080/api/auth/register', { name, email, password, role });
+      const response = await axios.post('/api/auth/register', { name, email, password, role });
       
       // If backend returned AuthResponse (auto-logged in existing user)
       if (response.data && response.data.token) {

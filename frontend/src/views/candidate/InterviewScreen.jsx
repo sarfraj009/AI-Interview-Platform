@@ -716,7 +716,7 @@ function InterviewScreen({ questionData, onSubmit, loading, onExit }) {
 
   const logCheatingViolation = async (violationType) => {
     try {
-      await axios.post(`http://localhost:8080/api/interviews/${questionData.sessionId}/violation?type=${violationType}`);
+      await axios.post(`/api/interviews/${questionData.sessionId}/violation?type=${violationType}`);
     } catch (err) {
       console.warn("Violation report notice:", err);
     }

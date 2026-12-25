@@ -39,7 +39,7 @@ function StartScreen({ onStart, loading }) {
     formData.append('file', file);
 
     try {
-      const response = await axios.post('http://localhost:8080/api/interviews/upload-resume', formData, {
+      const response = await axios.post('/api/interviews/upload-resume', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setResumeText(response.data.resumeText);

@@ -50,7 +50,7 @@ export default function TechnicalJourney({
     else setRefreshing(true);
     setError('');
     try {
-      const res = await axios.get('http://localhost:8080/api/quest/progress');
+      const res = await axios.get('/api/quest/progress');
       if (res.data) {
         setProgress(res.data);
         // Automatically focus on user's highest unlocked level if none manually chosen

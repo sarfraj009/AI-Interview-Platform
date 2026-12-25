@@ -9,7 +9,7 @@ export default function MentorPanel({ progress, onTakeAction }) {
   const fetchMentorAdvice = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:8080/api/quest/mentor');
+      const res = await axios.get('/api/quest/mentor');
       setMentorData(res.data);
     } catch (err) {
       // Fallback rule-based deterministic advice if network fails
