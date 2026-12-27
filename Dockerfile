@@ -17,9 +17,10 @@ COPY backend/src ./src
 COPY --from=frontend-build /app/frontend/dist ./src/main/resources/static
 RUN mvn clean package -DskipTests
 
-# Stage 3: Production JRE Runtime
+# Stage 3: Production JRE Runtime (includes Node.js & Python 3 for Coding Lab)
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
+RUN apk add --no-cache nodejs python3 && ln -sf /usr/bin/python3 /usr/bin/python
 COPY --from=backend-build /app/backend/target/backend-0.0.1-SNAPSHOT.jar app.jar
 
 EXPOSE 8080
