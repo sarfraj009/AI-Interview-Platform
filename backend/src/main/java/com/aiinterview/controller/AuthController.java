@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -82,8 +83,12 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
         }
 
-        // Set default role as CANDIDATE if empty
+        // Prevent self-registration as ADMIN; allow CANDIDATE (default) or RECRUITER only
         Role userRole = registerRequest.getRole() != null ? registerRequest.getRole() : Role.ROLE_CANDIDATE;
+        if (userRole == Role.ROLE_ADMIN) {
+            response.put("error", "Cannot self-register with administrator privileges.");
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
+        }
 
         User user = User.builder()
                 .name(registerRequest.getName())
@@ -104,9 +109,16 @@ public class AuthController {
      */
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest) {
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword())
-        );
+        Authentication authentication;
+        try {
+            authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword())
+            );
+        } catch (AuthenticationException ex) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("error", "Invalid email or password");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+        }
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
@@ -191,14 +203,11 @@ public class AuthController {
             user.setResetPasswordToken(token);
             user.setResetPasswordExpiresAt(java.time.Instant.now().plus(java.time.Duration.ofHours(1)));
             userRepository.save(user);
-
-            // In production, send via email service. Return token for sandbox verification.
-            response.put("message", "Password reset instructions generated.");
-            response.put("resetToken", token);
-        } else {
-            // Avoid revealing whether an email exists for security
-            response.put("message", "If an account exists with this email, reset instructions have been dispatched.");
+            // Token must be delivered via an email provider; never expose it in the HTTP response.
         }
+
+        // Always return the same generic message to prevent email enumeration
+        response.put("message", "If an account exists with this email, reset instructions have been dispatched.");
 
         return ResponseEntity.ok(response);
     }

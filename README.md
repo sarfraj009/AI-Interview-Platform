@@ -1,5 +1,6 @@
 # AI-Powered Full-Stack Interview Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-0B0D0E.svg?logo=railway)](https://backend-production-19dbd7b7.up.railway.app)
 [![Spring Boot 3.2.5](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Java 17](https://img.shields.io/badge/Java-17-orange.svg)](https://www.oracle.com/java/)
 [![React 18](https://img.shields.io/badge/React-18-blue.svg)](https://react.dev/)
@@ -8,6 +9,8 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20%2F%20Local-green.svg)](https://www.mongodb.com/)
 [![Google Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini-4285F4.svg)](https://ai.google.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+🚀 **Live App:** [https://backend-production-19dbd7b7.up.railway.app](https://backend-production-19dbd7b7.up.railway.app)
 
 An enterprise-ready, full-stack AI Interview & Recruitment Platform built for candidates, recruiters, and administrators. The platform simulates high-stakes technical and behavioral interviews with real-time speech synthesis and speech-to-text recognition, evaluates answers across 5 dimensions using Google Gemini AI, parses PDF/DOCX resumes for ATS keyword compatibility, provides a sandboxed Monaco coding lab, curates preparation roadmaps, and manages recruiter hiring pipelines.
 
