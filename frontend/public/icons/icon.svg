@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4"/>
+  <!-- Main 4-point AI sparkle -->
+  <path d="M236 106 L266 210 L370 240 L266 270 L236 374 L206 270 L102 240 L206 210 Z" fill="#FFFFFF"/>
+  <!-- Secondary top-right sparkle -->
+  <path d="M358 104 L371 143 L410 156 L371 169 L358 208 L345 169 L306 156 L345 143 Z" fill="#EDE9FE"/>
+  <!-- Small bottom-right accent dot sparkle -->
+  <path d="M342 322 L351 347 L376 356 L351 365 L342 390 L333 365 L308 356 L333 347 Z" fill="#DDD6FE"/>
+</svg>

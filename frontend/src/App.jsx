@@ -15,6 +15,7 @@ import ProfilePage from './views/candidate/ProfilePage';
 import InterviewScreen from './views/candidate/InterviewScreen';
 import FeedbackReport from './views/candidate/FeedbackReport';
 import TechnicalJourney from './views/candidate/TechnicalJourney';
+import InstallAppButton from './components/common/InstallAppButton';
 
 import RecruiterDashboard from './views/recruiter/RecruiterDashboard';
 import AdminDashboard from './views/admin/AdminDashboard';
@@ -170,7 +171,9 @@ function Header({
         )}
 
         {/* Right side controls */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2 sm:space-x-3">
+          <InstallAppButton />
+
           {/* Theme Toggle */}
           <button
             onClick={onToggleTheme}
