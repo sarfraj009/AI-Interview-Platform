@@ -147,11 +147,11 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
                 onClick={() => setRole('ROLE_CANDIDATE')}
                 className={`p-3.5 rounded-2xl border text-left transition-all ${
                   role === 'ROLE_CANDIDATE'
-                    ? 'border-blue-500 bg-blue-500/5 text-slate-800 dark:text-white shadow-sm ring-1 ring-blue-500/10'
-                    : 'border-brand-lightBorder dark:border-brand-darkBorder bg-white dark:bg-brand-darkCard/30 text-brand-textSecondaryLight dark:text-brand-textSecondaryDark hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'border-blue-500 bg-blue-500/15 text-white shadow-sm ring-1 ring-blue-500/30'
+                    : 'border-brand-lightBorder dark:border-brand-darkBorder bg-slate-900/50 dark:bg-brand-darkCard/40 text-brand-textSecondaryLight dark:text-brand-textSecondaryDark hover:border-purple-400/50 hover:text-white'
                 }`}
               >
-                <GraduationCap className={`h-5 w-5 mb-2 ${role === 'ROLE_CANDIDATE' ? 'text-blue-500' : 'text-slate-400'}`} />
+                <GraduationCap className={`h-5 w-5 mb-2 ${role === 'ROLE_CANDIDATE' ? 'text-blue-400' : 'text-slate-400'}`} />
                 <div className="font-bold text-xs">Candidate</div>
                 <div className="text-[9px] opacity-75 mt-0.5">Take AI interviews</div>
               </button>
@@ -161,11 +161,11 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
                 onClick={() => setRole('ROLE_RECRUITER')}
                 className={`p-3.5 rounded-2xl border text-left transition-all ${
                   role === 'ROLE_RECRUITER'
-                    ? 'border-purple-500 bg-purple-500/5 text-slate-800 dark:text-white shadow-sm ring-1 ring-purple-500/10'
-                    : 'border-brand-lightBorder dark:border-brand-darkBorder bg-white dark:bg-brand-darkCard/30 text-brand-textSecondaryLight dark:text-brand-textSecondaryDark hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'border-purple-500 bg-purple-500/15 text-white shadow-sm ring-1 ring-purple-500/30'
+                    : 'border-brand-lightBorder dark:border-brand-darkBorder bg-slate-900/50 dark:bg-brand-darkCard/40 text-brand-textSecondaryLight dark:text-brand-textSecondaryDark hover:border-purple-400/50 hover:text-white'
                 }`}
               >
-                <Briefcase className={`h-5 w-5 mb-2 ${role === 'ROLE_RECRUITER' ? 'text-purple-500' : 'text-slate-400'}`} />
+                <Briefcase className={`h-5 w-5 mb-2 ${role === 'ROLE_RECRUITER' ? 'text-purple-400' : 'text-slate-400'}`} />
                 <div className="font-bold text-xs">Recruiter</div>
                 <div className="text-[9px] opacity-75 mt-0.5">Evaluate talent</div>
               </button>
@@ -178,7 +178,7 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
               Full Name
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-slate-500">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                 <User className="h-4.5 w-4.5" />
               </span>
               <input
@@ -188,7 +188,7 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="John Doe"
-                className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900/60 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-brand-textPrimaryLight dark:text-brand-textPrimaryDark placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none transition-all text-sm theme-transition"
+                className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-white placeholder:text-slate-400 outline-none transition-all text-sm theme-transition"
               />
             </div>
           </div>
@@ -199,7 +199,7 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
               Email Address
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-slate-500">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                 <Mail className="h-4.5 w-4.5" />
               </span>
               <input
@@ -209,7 +209,7 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="john@example.com"
-                className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900/60 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-brand-textPrimaryLight dark:text-brand-textPrimaryDark placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none transition-all text-sm theme-transition"
+                className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-white placeholder:text-slate-400 outline-none transition-all text-sm theme-transition"
               />
             </div>
           </div>
@@ -220,7 +220,7 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
               Password
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-slate-500">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                 <Lock className="h-4.5 w-4.5" />
               </span>
               <input
@@ -230,7 +230,7 @@ function Register({ onSwitchToLogin, onForgotPassword, initialEmail = '' }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900/60 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-brand-textPrimaryLight dark:text-brand-textPrimaryDark placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none transition-all text-sm theme-transition"
+                className="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-white placeholder:text-slate-400 outline-none transition-all text-sm theme-transition"
               />
             </div>
           </div>

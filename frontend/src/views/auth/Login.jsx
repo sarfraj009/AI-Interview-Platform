@@ -72,7 +72,7 @@ function Login({ onSwitchToRegister, onForgotPassword, initialEmail = '' }) {
               Email Address
             </label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-slate-500">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                 <Mail className="h-4.5 w-4.5" />
               </span>
               <input
@@ -82,7 +82,7 @@ function Login({ onSwitchToRegister, onForgotPassword, initialEmail = '' }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-900/60 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-brand-textPrimaryLight dark:text-brand-textPrimaryDark placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none transition-all text-sm theme-transition"
+                className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-white placeholder:text-slate-400 outline-none transition-all text-sm theme-transition"
               />
             </div>
           </div>
@@ -107,7 +107,7 @@ function Login({ onSwitchToRegister, onForgotPassword, initialEmail = '' }) {
               )}
             </div>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 dark:text-slate-500">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
                 <Lock className="h-4.5 w-4.5" />
               </span>
               <input
@@ -117,7 +117,7 @@ function Login({ onSwitchToRegister, onForgotPassword, initialEmail = '' }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-900/60 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-brand-textPrimaryLight dark:text-brand-textPrimaryDark placeholder:text-slate-400 dark:placeholder:text-slate-600 outline-none transition-all text-sm theme-transition"
+                className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder focus:border-brand-primary dark:focus:border-indigo-500 focus:ring-1 focus:ring-brand-primary dark:focus:ring-indigo-500 text-white placeholder:text-slate-400 outline-none transition-all text-sm theme-transition"
               />
             </div>
           </div>

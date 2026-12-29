@@ -4,6 +4,7 @@
 
 @layer base {
   body {
+    color-scheme: dark;
     background-color: #0A051B;
     color: #F8FAFC;
     background-image: 
@@ -30,6 +31,19 @@
       radial-gradient(circle at 15% 85%, rgba(79, 70, 229, 0.40) 0%, transparent 45%),
       linear-gradient(135deg, #05010B 0%, #0B031B 30%, #140630 65%, #070213 100%);
   }
+}
+
+/* Keep dark theme readable when browsers autofill auth inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #F8FAFC;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(15, 23, 42, 0.95) inset;
+  box-shadow: 0 0 0px 1000px rgba(15, 23, 42, 0.95) inset;
+  caret-color: #F8FAFC;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 /* Light / Dark Mode transition speed rules */

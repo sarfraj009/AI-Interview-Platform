@@ -81,7 +81,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+          className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-all"
         >
           <X className="h-4 w-4" />
         </button>
@@ -131,7 +131,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-brand-textPrimaryLight dark:text-brand-textPrimaryDark outline-none focus:border-blue-600"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-white placeholder:text-slate-400 outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   placeholder="Paste reset token"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-brand-textPrimaryLight dark:text-brand-textPrimaryDark outline-none focus:border-blue-600 font-mono"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-white placeholder:text-slate-400 outline-none focus:border-indigo-500 font-mono"
                 />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Min 6 characters"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-brand-textPrimaryLight dark:text-brand-textPrimaryDark outline-none focus:border-blue-600"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-white placeholder:text-slate-400 outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-brand-textPrimaryLight dark:text-brand-textPrimaryDark outline-none focus:border-blue-600"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-900/70 dark:bg-slate-900/80 border border-brand-lightBorder dark:border-brand-darkBorder text-xs text-white placeholder:text-slate-400 outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
@@ -208,7 +208,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="w-1/3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold py-2.5 rounded-2xl text-xs"
+                className="w-1/3 bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-bold py-2.5 rounded-2xl text-xs transition-colors"
               >
                 Back
               </button>
